@@ -2,7 +2,7 @@
 
 James Augustus · ORCID [0009-0002-7286-7730](https://orcid.org/0009-0002-7286-7730) · Aralık 2026 · sürüm 1.0
 
-n'inci asal hangi sayıdır. Önce kendi yöntemim, yalnız toplayan ve geri alan sayaçlar olarak dişliler, ekran kartında, sayımlar ikinci bir üçgende toplanır. Sonra kıyas için, elemeden sayan bilinen kestirme ve en iyi programın ne kadar önde olduğu. Küçük programlar, her biri tek dosya, ölçümleriyle.
+n'inci asal hangi sayıdır. Önce kendi yöntemim, yalnız toplayan ve geri alan sayaçlar olarak dişliler, ekran kartında (GPU), sayımlar ikinci bir üçgende toplanır. Sonra kıyas için, elemeden sayan bilinen kestirme ve en iyi programın ne kadar önde olduğu. Küçük programlar, her biri tek dosya, ölçümleriyle.
 
 English [`README.md`](README.md)
 
@@ -19,18 +19,18 @@ Her asal bir dişlidir, her dişli de yalnız toplayan ve geri alan bir sayaçt�
 5. iniş         n ≤ T[sol]  ise sola,   değilse  n ← n − T[sol]  ve sağa
 ```
 
-Kartta bölme de çarpma da yoktur. n'inci asal üçgenden aşağı inilerek okunur, CPU yalnız son pencereyi tarar.
+Ekran kartında bölme de çarpma da yoktur. n'inci asal üçgenden aşağı inilerek okunur, CPU yalnız son pencereyi tarar.
 
 1 Aralık 2026'da ölçüldü (Ryzen 7 9700X, Radeon RX 9060 XT), saniye, her programın kendi saatiyle. Hakem primesieve 12.12.
 
-| n | n'inci asal | yöntemim, kartta | yöntemim, programın tamamı | takvimli dişli, 1 çekirdek | primesieve, 1 çekirdek | primesieve, 16 |
+| n | n'inci asal | yöntemim, ekran kartında | yöntemim, programın tamamı | takvimli dişli, 1 çekirdek | primesieve, 1 çekirdek | primesieve, 16 |
 |---|---|---|---|---|---|---|
 | 10⁷ | 179 424 673 | 0,0076 | 0,115 | 0,656 | 0,006 | 0,002 |
 | 10⁸ | 2 038 074 743 | 0,086 | 0,424 | 7,71 | 0,105 | 0,016 |
 
-Kartta yapılan iş tek çekirdekli primesieve ile aynı sınıftadır, 16 iş parçacıklı primesieve'in gerisindedir. Programın tamamı daha yavaştır, çünkü kartı başlatmak saniyenin üçte biri kadar sürer. Bu sürüm 4·10⁹'a kadarki asallara ulaşır. Takvimli dişli aynı sayacın işlemcideki hâlidir, her dişli bir sonraki düşeceği yeri tutar.
+Ekran kartında yapılan iş tek çekirdekli primesieve ile aynı sınıftadır, 16 iş parçacıklı primesieve'in gerisindedir. Programın tamamı daha yavaştır, çünkü ekran kartını başlatmak saniyenin üçte biri kadar sürer. Bu sürüm 4·10⁹'a kadarki asallara ulaşır. Takvimli dişli aynı sayacın işlemcideki hâlidir, her dişli bir sonraki düşeceği yeri tutar.
 
-İçinde bilinen ne var. Pencere pencere elemek parçalı elektir, tepeden inilerek okunan toplam ağacı da bilinen bir yapıdır. Buradaki düzen, yani koordinatın bir kez verilmesi, yalnız toplayan ve geri alan sayaçlar ve sayımların kartta bir üçgende toplanması, okuduğum kaynaklarda bulunmadı. Bilinen olabilir.
+İçinde bilinen ne var. Pencere pencere elemek parçalı elektir, tepeden inilerek okunan toplam ağacı da bilinen bir yapıdır. Buradaki düzen, yani koordinatın bir kez verilmesi, yalnız toplayan ve geri alan sayaçlar ve sayımların ekran kartında bir üçgende toplanması, okuduğum kaynaklarda bulunmadı. Bilinen olabilir.
 
 ## Bilinen kestirme, kıyas için
 
