@@ -2,11 +2,19 @@
 
 James Augustus · ORCID [0009-0002-7286-7730](https://orcid.org/0009-0002-7286-7730) · Aralık 2026 · sürüm 1.0
 
-n'inci asal hangi sayıdır. Önce kendi yöntemim, yalnız toplayan ve geri alan sayaçlar olarak dişliler, ekran kartında (GPU), sayımlar ikinci bir üçgende toplanır. Sonra kıyas için, elemeden sayan bilinen kestirme ve en iyi programın ne kadar önde olduğu. Küçük programlar, her biri tek dosya, ölçümleriyle.
+n'inci asal hangi sayıdır. Burada üç ayrı şey var ve aşağıda birbirinden ayrı tutulur. Küçük programlar, her biri tek dosya, ölçümleriyle.
 
 English [`README.md`](README.md)
 
 [![Sayaçlarla n'inci asal](https://raw.githubusercontent.com/JamesAugustus/prime-numbers/main/figures/cards/TR/10_sayaclarla_n_asal.png)](#benim-yöntemim)
+
+## Burada üç şey var
+
+| | nedir | kimin | hızı |
+|---|---|---|---|
+| [Benim yöntemim](#benim-yöntemim) | her asal bir dişli, yalnız toplayan ve geri alan bir sayaç, sayımlar ikinci bir üçgende toplanır | benim. Düzeni okuduğum kaynaklarda bulunmadı, bilinen olabilir | 10⁸. asal ekran kartında 0,086 sn, 16 iş parçacığında 0,056 sn. Primesieve tek iş parçacığında 0,105 sn, 16'da 0,016 sn |
+| [En hızlı motorum](#en-hızlı-motorum-yaprak-motoru) | yaprak motoru, asalları gezmek yerine sayar | program benim, kütüphanesiz. Formül Meissel, Lehmer, Lagarias, Miller ve Odlyzko'nun bilinen formülü | 10⁹. asal 0,004 sn, 16 iş parçacıklı primesieve'de 0,224 sn. Primecount önde |
+| [Bilinen kestirme](#bilinen-kestirme-kıyas-için) | sayımın sayımı, tek güncelleme satırı | benim değil. Lucy_Hedgehog'un yöntemi, burada kıyas için | 10¹¹'de tek çekirdekli primesieve'den yaklaşık 220 kat hızlı |
 
 ## Benim yöntemim
 
@@ -50,6 +58,30 @@ Aynı iş parçacığı sayısında primesieve hâlâ yaklaşık 3 kat öndedir,
 
 İçinde bilinen ne var. Pencere pencere elemek parçalı elektir, tepeden inilerek okunan toplam ağacı da bilinen bir yapıdır. Buradaki düzen, yani koordinatın bir kez verilmesi, yalnız toplayan ve geri alan sayaçlar ve sayımların ekran kartında bir üçgende toplanması, okuduğum kaynaklarda bulunmadı. Bilinen olabilir.
 
+## En hızlı motorum, yaprak motoru
+
+Tek bir n'inci asal için buradaki en hızlı program budur. Yoldaki asalları gezmez, sayar.
+
+```
+π(x) = φ(x, a) + a − 1 − P2          a = π(y),  y = α·∛x
+```
+
+`φ(x, a)`, `x`'e kadar ilk `a` dişliden hiçbirinin düşmediği sayıların adedidir ve yapraklardan okunur. Zor yapraklar, dişliler sayı doğrusunun parçaları üstünde dönerken açık kapı sayacından okunur. Her parça 30 030 evren deseniyle hazır başlar, sayaç 64'lük gruplar üstünde bir ağaçtır. Kolay yapraklar yalnız asal sayısından okunur. Parçalar iş parçacıklarına dağıtılır. Sayımla bu motorun arasında Meissel katı durur.
+
+| n | n'inci asal | Meissel katı, 1 çekirdek | yaprak motoru, 16 | primecount, 1 çekirdek | primecount, 16 |
+|---|---|---|---|---|---|
+| 10⁹ | 22 801 763 489 | 0,009 | 0,004 | 0,001 | 0,001 |
+| 10¹⁰ | 252 097 800 623 |  | 0,009 | 0,004 | 0,002 |
+| 10¹¹ | 2 760 727 302 517 | 0,206 | 0,045 | 0,016 | 0,006 |
+| 10¹² | 29 996 224 275 833 | 2,160 | 0,089 | 0,064 | 0,013 |
+| 10¹³ | 323 780 508 946 331 | 17,3 | 0,398 | 0,266 | 0,049 |
+| 10¹⁴ | 3 475 385 758 524 527 |  | 1,972 | 1,075 | 0,156 |
+| 10¹⁶ | 394 906 913 903 735 329 |  | 77,5 | 18,7 | 2,50 |
+
+10⁹. asal burada 0,004 sn sürer, 16 iş parçacıklı primesieve'de 0,224 sn. Primecount her büyüklükte öndedir, aşağıda 3. maddeye bak. 10¹⁶ satırı 30 Kasım 2026'da, programın tamamının süresi olarak ölçüldü. Yaprak motoru koşudan koşuya yaklaşık yüzde 20 oynar.
+
+İçinde bilinen ne var. Yapraklı formül Meissel'in, Lehmer'in ve Lagarias, Miller ile Odlyzko'nun bilinen yöntemidir, kolay ve zor yaprak ayrımı da Deléglise ile Rivat'ın çizgisindedir. Benim olan programdır, dişlilerden yola çıkılarak ve kütüphanesiz yazıldı.
+
 ## Bilinen kestirme, kıyas için
 
 Elemeden saymak. Bu formül benim değildir, aşağıda 2. maddeye bak.
@@ -71,22 +103,10 @@ S[x] = π(x)
 
 10¹¹'de sayım tek çekirdekle, tek çekirdekli primesieve'den yaklaşık 220 kat, 16 iş parçacıklı primesieve'den 35 kat hızlı cevap verir. Tek çekirdekli primecount ise sayımdan 74 kat hızlı cevap verir. Son boşluğu önceki asallarla temizlemek 10⁹. asalı 3,39 sn'den 0,039 sn'ye indirdi.
 
-Daha büyük n, Meissel katıyla ve kendi motorumla (yapraklar, 30 030 evren deseni, 64'lük gruplar üstünde sayaç ağacı).
-
-| n | n'inci asal | Meissel katı, 1 çekirdek | yaprak motoru, 16 | primecount, 1 çekirdek | primecount, 16 |
-|---|---|---|---|---|---|
-| 10¹¹ | 2 760 727 302 517 | 0,206 |  | 0,016 | 0,006 |
-| 10¹² | 29 996 224 275 833 | 2,160 | 0,089 | 0,064 | 0,013 |
-| 10¹³ | 323 780 508 946 331 | 17,3 | 0,398 | 0,266 | 0,049 |
-| 10¹⁴ | 3 475 385 758 524 527 |  | 1,972 | 1,075 | 0,156 |
-| 10¹⁶ | 394 906 913 903 735 329 |  | 77,5 | 18,7 | 2,50 |
-
-10¹⁶ satırı 30 Kasım 2026'da, programın tamamının süresi olarak ölçüldü. Yaprak motoru koşudan koşuya yaklaşık yüzde 20 oynar.
-
 ## Bu nedir, ne değildir
 
 1. Primesieve ile yarış tek bir soruda, n'inci asal hangi sayıdır. Primesieve yoldaki her asalı üretir, sayım üretmez. Asalları listelemek için primesieve yerinde durur.
-2. Yöntem bilinir, tam olarak bu biçimiyle. Tablo ve güncelleme satırı, Lucy_Hedgehog'un Project Euler forumunda yazdığı yöntemdir, orada `S[v] -= S[v//p] - S[p-1]`, `S`'nin anlamı da aynı. Arkasında Legendre'ın özyinelemesi (1808) ve Meissel'in çalışması (1870) durur. Ben buna, dişli sayımı Pascal üçgeninin içine konursa ne olur diye sorarak vardım. Benim olan o yol, dişli ve kapı dili ve programlardır. Formül benim değildir.
+2. Kestirme bilinir, tam olarak bu biçimiyle. Tablo ve güncelleme satırı, Lucy_Hedgehog'un Project Euler forumunda yazdığı yöntemdir, orada `S[v] -= S[v//p] - S[p-1]`, `S`'nin anlamı da aynı. Arkasında Legendre'ın özyinelemesi (1808) ve Meissel'in çalışması (1870) durur. Ben buna, dişli sayımı Pascal üçgeninin içine konursa ne olur diye sorarak vardım. Benim olan o yol, dişli ve kapı dili ve programlardır. Formül benim değildir.
 3. Primecount her büyüklükte çok öndedir. Tek çekirdekte 10¹¹. asalı sayımdan 74 kat hızlı verir (0,016 sn'ye 1,177 sn). Yaprak motorum 16 iş parçacığıyla tek iş parçacıklı primecount'a yetişemez (10¹³'te 0,398 sn'ye 0,266 sn), 16 iş parçacıklı primecount'un ise 10¹³'te 8 kat, 10¹⁶'da 31 kat gerisindedir. Fark n ile büyür. Primecount, Deléglise ile Rivat'ın ve Gourdon'un yöntemlerini kullanır.
 4. Yaprak motoru kütüphane kullanmaz. Primecount yalnız hakemdi.
 
@@ -104,4 +124,4 @@ Programlar MIT lisansı altındadır (`LICENSE`). Metin Creative Commons Atıf 4
 
 ## Durum
 
-Cevaplar tablolardaki her n için ve n = 1 … 3000 için primesieve ve primecount ile karşılaştırıldı. Dişlilerin arkasındaki teoremler ve formüller [prime-theorems](https://github.com/JamesAugustus/prime-theorems) içinde, tez [prime-numbers](https://github.com/JamesAugustus/prime-numbers) içinde.
+Her programın cevabı, bu deponun taze bir kopyasından derlenerek primecount ile karşılaştırıldı. Yaklaşık 115 bin deneme, küçük n'ler tek tek, rastgele büyük n'ler ve pencere sınırları. Satırları [`results/`](results/) içinde. Dişlilerin arkasındaki teoremler ve formüller [prime-theorems](https://github.com/JamesAugustus/prime-theorems) içinde, tez [prime-numbers](https://github.com/JamesAugustus/prime-numbers) içinde.

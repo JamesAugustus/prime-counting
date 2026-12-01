@@ -2,11 +2,19 @@
 
 James Augustus · ORCID [0009-0002-7286-7730](https://orcid.org/0009-0002-7286-7730) · December 2026 · version 1.0
 
-Which number is the n-th prime. First my own method, gears as counters that only add and take back, running on a graphics card (GPU), with the counts gathered in a second triangle. Then, for comparison, the known shortcut that counts without sieving, and how far ahead the best program is. Small programs, each one file, with the measurements.
+Which number is the n-th prime. Three separate things are here, and they are kept apart below. Small programs, each one file, with the measurements.
 
 Türkçe [`README_TR.md`](README_TR.md)
 
 [![The n-th prime with counters](https://raw.githubusercontent.com/JamesAugustus/prime-numbers/main/figures/cards/EN/10_nth_prime_with_counters.png)](#my-method)
+
+## Three things are here
+
+| | what it is | whose it is | how fast |
+|---|---|---|---|
+| [My method](#my-method) | every prime a gear, a counter that only adds and takes back, the counts gathered in a second triangle | mine. The arrangement was not found in the sources I read, it may be known | the 10⁸-th prime in 0.086 s on a graphics card and 0.056 s on 16 threads. primesieve takes 0.105 s on one thread and 0.016 s on 16 |
+| [My fastest engine](#my-fastest-engine-the-leaf-engine) | the leaf engine, it counts the primes instead of visiting them | the program is mine, without a library. The formula is the known one of Meissel, Lehmer, Lagarias, Miller and Odlyzko | the 10⁹-th prime in 0.004 s, and 0.224 s with primesieve on 16 threads. primecount is ahead |
+| [The known shortcut](#the-known-shortcut-for-comparison) | counting of counting, one update line | not mine. It is Lucy_Hedgehog's method, here for comparison | at 10¹¹ about 220 times faster than primesieve on one core |
 
 ## My method
 
@@ -50,6 +58,30 @@ At equal thread count primesieve is still about 3 times ahead, where it was 8. C
 
 What is known in it. Sieving in windows is the segmented sieve, and a tree of sums walked from the top is a known structure. The arrangement here, coordinates handed out once, counters that only add and take back, and the counts gathered in a triangle on the card, was not found in the sources I read. It may be known.
 
+## My fastest engine, the leaf engine
+
+For one n-th prime this is the fastest program here. It does not visit the primes on the way, it counts them.
+
+```
+π(x) = φ(x, a) + a − 1 − P2          a = π(y),  y = α·∛x
+```
+
+`φ(x, a)` is how many numbers up to `x` none of the first `a` gears lands on, and it is read from leaves. The hard leaves are read from a counter of open gates while the gears turn over pieces of the number line. Each piece starts from the wheel pattern 30 030, and the counter is a tree over groups of 64. The easy leaves are read from the number of primes alone. The pieces are shared among the threads. Between the count and this engine stands the Meissel layer.
+
+| n | the n-th prime | Meissel layer, 1 core | leaf engine, 16 | primecount, 1 core | primecount, 16 |
+|---|---|---|---|---|---|
+| 10⁹ | 22 801 763 489 | 0.009 | 0.004 | 0.001 | 0.001 |
+| 10¹⁰ | 252 097 800 623 |  | 0.009 | 0.004 | 0.002 |
+| 10¹¹ | 2 760 727 302 517 | 0.206 | 0.045 | 0.016 | 0.006 |
+| 10¹² | 29 996 224 275 833 | 2.160 | 0.089 | 0.064 | 0.013 |
+| 10¹³ | 323 780 508 946 331 | 17.3 | 0.398 | 0.266 | 0.049 |
+| 10¹⁴ | 3 475 385 758 524 527 |  | 1.972 | 1.075 | 0.156 |
+| 10¹⁶ | 394 906 913 903 735 329 |  | 77.5 | 18.7 | 2.50 |
+
+The 10⁹-th prime takes 0.004 s here, and 0.224 s with primesieve on 16 threads. primecount is ahead at every size, see point 3 below. The row for 10¹⁶ was measured on 30 November 2026, as whole program time. The leaf engine varies by about 20 percent from run to run.
+
+What is known in it. The formula with its leaves is the known method of Meissel, of Lehmer and of Lagarias, Miller and Odlyzko, and telling easy leaves from hard ones is in the line of Deléglise and Rivat. What is mine is the program, written from the gears and without a library.
+
 ## The known shortcut, for comparison
 
 Counting without sieving. This formula is not mine, see point 2 below.
@@ -71,22 +103,10 @@ S[x] = π(x)
 
 At 10¹¹ the count on one core answers about 220 times faster than primesieve on one core, and 35 times faster than primesieve on 16. primecount on one core answers 74 times faster than the count. Clearing the last gap with the earlier primes took the 10⁹-th prime from 3.39 s to 0.039 s.
 
-Larger n, with the Meissel layer and with my own engine (leaves, wheel pattern 30 030, a counter tree over groups of 64).
-
-| n | the n-th prime | Meissel layer, 1 core | leaf engine, 16 | primecount, 1 core | primecount, 16 |
-|---|---|---|---|---|---|
-| 10¹¹ | 2 760 727 302 517 | 0.206 |  | 0.016 | 0.006 |
-| 10¹² | 29 996 224 275 833 | 2.160 | 0.089 | 0.064 | 0.013 |
-| 10¹³ | 323 780 508 946 331 | 17.3 | 0.398 | 0.266 | 0.049 |
-| 10¹⁴ | 3 475 385 758 524 527 |  | 1.972 | 1.075 | 0.156 |
-| 10¹⁶ | 394 906 913 903 735 329 |  | 77.5 | 18.7 | 2.50 |
-
-The row for 10¹⁶ was measured on 30 November 2026, as whole program time. The leaf engine varies by about 20 percent from run to run.
-
 ## What this is and what it is not
 
 1. The race with primesieve is on one question, which number is the n-th prime. primesieve produces every prime on the way, the count does not. For listing primes primesieve remains the tool.
-2. The method is known, in exactly this form. The table and its update line are the method posted by Lucy_Hedgehog in the Project Euler forum, there `S[v] -= S[v//p] - S[p-1]` with the same meaning of `S`. Behind it stands the recurrence of Legendre (1808) and the work of Meissel (1870). I came to it by asking what happens when the gear count is put inside Pascal's triangle. What is mine is that road, the language of gears and gates, and the programs. The formula is not.
+2. The shortcut is known, in exactly this form. The table and its update line are the method posted by Lucy_Hedgehog in the Project Euler forum, there `S[v] -= S[v//p] - S[p-1]` with the same meaning of `S`. Behind it stands the recurrence of Legendre (1808) and the work of Meissel (1870). I came to it by asking what happens when the gear count is put inside Pascal's triangle. What is mine is that road, the language of gears and gates, and the programs. The formula is not.
 3. primecount is far ahead at every size. On one core it answers the 10¹¹-th prime 74 times faster than the count (0.016 s against 1.177 s). My leaf engine on 16 threads does not reach primecount on one thread (0.398 s against 0.266 s at 10¹³), and against primecount on 16 threads it is 8 times behind at 10¹³ and 31 times at 10¹⁶. The distance grows with n. primecount uses the methods of Deléglise and Rivat and of Gourdon.
 4. The leaf engine uses no library. primecount was only the referee.
 
@@ -115,4 +135,4 @@ Programs are under the MIT License (see `LICENSE`). The text is under the Creati
 
 ## Status
 
-The answers were checked against primesieve and primecount for every n in the tables, and for n = 1 … 3000. The theorems and formulas behind the gears are in [prime-theorems](https://github.com/JamesAugustus/prime-theorems), the thesis is in [prime-numbers](https://github.com/JamesAugustus/prime-numbers).
+The answers of every program were compared with primecount, built from a fresh copy of this repository. About 115 000 runs, small n one by one, random large n and the borders of the windows. The lines are in [`results/`](results/). The theorems and formulas behind the gears are in [prime-theorems](https://github.com/JamesAugustus/prime-theorems), the thesis is in [prime-numbers](https://github.com/JamesAugustus/prime-numbers).
