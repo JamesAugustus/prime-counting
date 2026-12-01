@@ -36,6 +36,18 @@ Kazanç hızda değil, yöntemdedir. Aynı sayaçlar hem ekran kartında hem iş
 
 Dişliler köke kadarki asallardır ve önce bulunur. Üçgen küçüktür. Yaprakları sayılar değil pencerelerdir, 10⁸'de 16 277 tane, bütün katlarıyla yaklaşık 250 KB. Her çekirdek 8 KB'lık tek bir pencere tutar.
 
+### Aynı sayaçlar, 30 030 evren deseniyle
+
+Kendi çalışmamdan iki parça daha aynı yöntemi yaklaşık 2 ile 2,7 kat hızlandırır. En küçük beş dişlinin, 3, 5, 7, 11 ve 13'ün kapattığı kapılar bir kez desen olarak çizilir ve her pencereye kopyalanır, o dişliler bir daha dönmez. Pencere 32 KB'dır, son pencere de sayı sayı değil aynı sayaçlarla okunur.
+
+| n | desenle, 16 iş parçacığı | desenle, 1 iş parçacığı | primesieve, 1 iş parçacığı | primesieve, 16 iş parçacığı |
+|---|---|---|---|---|
+| 10⁷ | 0,008 | 0,027 | 0,006 | 0,002 |
+| 10⁸ | 0,056 | 0,336 | 0,105 | 0,016 |
+| 10⁹ | 0,66 | 4,56 | 1,318 | 0,224 |
+
+Aynı iş parçacığı sayısında primesieve hâlâ yaklaşık 3 kat öndedir, önce 8 kattı. Küçük asalların desenini pencereye kopyalamak bilinen ön elemedir.
+
 İçinde bilinen ne var. Pencere pencere elemek parçalı elektir, tepeden inilerek okunan toplam ağacı da bilinen bir yapıdır. Buradaki düzen, yani koordinatın bir kez verilmesi, yalnız toplayan ve geri alan sayaçlar ve sayımların ekran kartında bir üçgende toplanması, okuduğum kaynaklarda bulunmadı. Bilinen olabilir.
 
 ## Bilinen kestirme, kıyas için
@@ -64,7 +76,7 @@ Daha büyük n, Meissel katıyla ve kendi motorumla (yapraklar, 30 030 evren des
 | n | n'inci asal | Meissel katı, 1 çekirdek | yaprak motoru, 16 | primecount, 1 çekirdek | primecount, 16 |
 |---|---|---|---|---|---|
 | 10¹¹ | 2 760 727 302 517 | 0,206 |  | 0,016 | 0,006 |
-| 10¹² | 29 996 224 275 833 | 2,160 | 0,137 | 0,064 | 0,030 |
+| 10¹² | 29 996 224 275 833 | 2,160 | 0,089 | 0,064 | 0,013 |
 | 10¹³ | 323 780 508 946 331 | 17,3 | 0,398 | 0,266 | 0,049 |
 | 10¹⁴ | 3 475 385 758 524 527 |  | 1,972 | 1,075 | 0,156 |
 | 10¹⁶ | 394 906 913 903 735 329 |  | 77,5 | 18,7 | 2,50 |

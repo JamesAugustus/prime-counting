@@ -36,6 +36,18 @@ The gain is the method, not the speed. The same counters run on the graphics car
 
 The gears are the primes up to the root, and they are found first. The triangle is small. Its leaves are the windows, not the numbers, 16 277 of them at 10⁸, about 250 KB with all levels. Each core holds one window of 8 KB.
 
+### The same counters with the wheel pattern 30 030
+
+Two more pieces of my own work make the same method about 2 to 2.7 times faster. The gates closed by the five smallest gears, 3, 5, 7, 11 and 13, are drawn once as a pattern and copied into every window, so those gears never turn again. The window is 32 KB, and the last window is read with the same counters instead of number by number.
+
+| n | with the pattern, 16 threads | with the pattern, 1 thread | primesieve, 1 thread | primesieve, 16 threads |
+|---|---|---|---|---|
+| 10⁷ | 0.008 | 0.027 | 0.006 | 0.002 |
+| 10⁸ | 0.056 | 0.336 | 0.105 | 0.016 |
+| 10⁹ | 0.66 | 4.56 | 1.318 | 0.224 |
+
+At equal thread count primesieve is still about 3 times ahead, where it was 8. Copying a pattern of the small primes into the window is the known pre-sieve.
+
 What is known in it. Sieving in windows is the segmented sieve, and a tree of sums walked from the top is a known structure. The arrangement here, coordinates handed out once, counters that only add and take back, and the counts gathered in a triangle on the card, was not found in the sources I read. It may be known.
 
 ## The known shortcut, for comparison
@@ -64,7 +76,7 @@ Larger n, with the Meissel layer and with my own engine (leaves, wheel pattern 3
 | n | the n-th prime | Meissel layer, 1 core | leaf engine, 16 | primecount, 1 core | primecount, 16 |
 |---|---|---|---|---|---|
 | 10¹¹ | 2 760 727 302 517 | 0.206 |  | 0.016 | 0.006 |
-| 10¹² | 29 996 224 275 833 | 2.160 | 0.137 | 0.064 | 0.030 |
+| 10¹² | 29 996 224 275 833 | 2.160 | 0.089 | 0.064 | 0.013 |
 | 10¹³ | 323 780 508 946 331 | 17.3 | 0.398 | 0.266 | 0.049 |
 | 10¹⁴ | 3 475 385 758 524 527 |  | 1.972 | 1.075 | 0.156 |
 | 10¹⁶ | 394 906 913 903 735 329 |  | 77.5 | 18.7 | 2.50 |
@@ -83,6 +95,7 @@ The row for 10¹⁶ was measured on 30 November 2026, as whole program time. The
 | program | what | build and run |
 |---|---|---|
 | [`programs/nasal_ucgen.c`](programs/nasal_ucgen.c) | my method on the processor, the same five steps | `gcc -O2 -march=native -fopenmp nasal_ucgen.c -o ucgen -lm && ./ucgen 100000000 16` |
+| [`programs/nasal_ucgen_desen.c`](programs/nasal_ucgen_desen.c) | my method on the processor with the wheel pattern 30 030, its fastest form | `gcc -O2 -march=native -fopenmp nasal_ucgen_desen.c -o ucgen_desen -lm && ./ucgen_desen 100000000 16` |
 | [`programs/gpu/`](programs/gpu/) | my method on the graphics card (Vulkan), `gpu_nasal2.c` with the kernels `sayac2.comp` and `toplam.comp` | `glslc -O --target-env=vulkan1.2 sayac2.comp -o sayac2.spv && glslc -O --target-env=vulkan1.2 toplam.comp -o toplam.spv && gcc -O2 gpu_nasal2.c -o gpu_nasal2 -lvulkan -lm && ./gpu_nasal2 100000000` |
 | [`programs/nasal_takvim.c`](programs/nasal_takvim.c) | the calendar gear, a sieve where each gear keeps its next landing | `gcc -O2 nasal_takvim.c -o takvim -lm && ./takvim 10000000` |
 | [`programs/nasal_sayim_v1.c`](programs/nasal_sayim_v1.c) | counting of counting, first version | `gcc -O2 nasal_sayim_v1.c -o sayim_v1 -lm && ./sayim_v1 1000000000` |

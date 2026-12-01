@@ -132,15 +132,16 @@ static i64 pi_yaprak(u64 x) {
     return S + A - 1 - P2;
 }
 int main(int argc, char **argv) {
-    u64 N = strtoull(argv[1], 0, 10); int th = argc > 2 ? atoi(argv[2]) : 16; omp_set_num_threads(th); TH = th; if (getenv("ALFA")) ALFA = atof(getenv("ALFA"));
+    u64 N = argc > 1 ? strtoull(argv[1], 0, 10) : 163; int th = argc > 2 ? atoi(argv[2]) : 16; omp_set_num_threads(th); TH = th; if (getenv("ALFA")) ALFA = atof(getenv("ALFA"));
     if (N == 0 && argc > 3) { u64 x = strtoull(argv[3], 0, 10); struct timespec q0, q1; clock_gettime(CLOCK_MONOTONIC, &q0); i64 r = pi_yaprak(x); clock_gettime(CLOCK_MONOTONIC, &q1);
         printf("π(%llu) = %lld   %.4f sn\n", (unsigned long long)x, (long long)r, (q1.tv_sec - q0.tv_sec) + (q1.tv_nsec - q0.tv_nsec) / 1e9); return 0; }
+    if (N == 0) { fprintf(stderr, "kullanım: ./nasal_yaprak n [iş parçacığı]     π(x) için: ./nasal_yaprak 0 16 x\n"); return 1; }
     struct timespec a, b, c1; clock_gettime(CLOCK_MONOTONIC, &a);
     u64 g = rinv(N);
     i64 c = pi_yaprak(g), fark = (i64)N - c;
     clock_gettime(CLOCK_MONOTONIC, &c1);
     u64 W = (u64)((fark < 0 ? -fark : fark) * log((double)g) * 1.3) + 20000;
-    u64 lo = fark > 0 ? g + 1 : g - W, hi = fark > 0 ? g + W : g;
+    u64 lo = fark > 0 ? g + 1 : (g > W + 2 ? g - W : 2), hi = fark > 0 ? g + W : g;   // küçük n'de g − W sıfırın altına düşmesin
     // önceki asallar √hi'ye kadar, onlar da parça parça ve çekirdeklere dağıtılarak (küçük dişlilerle)
     u64 kok = (u64)sqrt((double)hi) + 2, kk = (u64)sqrt((double)kok) + 2;
     char *ks = calloc(kk + 1, 1); uint32_t *Q = malloc(sizeof(uint32_t) * (kk + 10)); long nQ = 0;

@@ -55,3 +55,29 @@ My method on the processor (nasal_ucgen), counting time and whole program.
 primesieve --time 1e9  1.318 (t16 0.224)
 checked against a sieve for n = 6 .. 300 and 40 random n below 5 000 000, 0 wrong
 Ryzen 7 9700X is 8 cores, 16 threads. Radeon RX 9060 XT 16 GB.
+
+Check from a fresh clone, 1 December 2026. Every program built with the lines in the README.
+Answers compared with primecount -n.
+nasal_ucgen           n 1..1500 and 200 random up to 3e8, thread counts 1 2 3 5 7 8 13 16      1700 tried, 0 wrong
+nasal_ucgen_desen     n 1..1500 at four window lengths, 320 random, 264 at window borders      6605 tried, 0 wrong
+gpu_nasal2            n 1..200, 90 random up to 1.8e8, 44 at window borders                     334 tried, 0 wrong
+nasal_takvim          n 1..1500 and 40 random                                                  1540 tried, 0 wrong
+nasal_sayim_v1        n 1..1500 and 60 random                                                  1560 tried, 0 wrong
+nasal_sayim           n 1..1500 and 80 random up to 1e11                                       1580 tried, 0 wrong
+nasal_meissel         n 1..1500 and 80 random up to 1e12                                       1580 tried, 0 wrong
+nasal_yaprak          found wrong for small n (answer 0 when the guess minus the window fell below zero,
+                      n up to 2146 on one thread, up to 202 on sixteen). Fixed in one line.
+                      After the fix n 1..20000 at 1 2 4 8 16 threads and 160 random up to 1e13     100160 tried, 0 wrong
+
+My method with the wheel pattern 30 030 (nasal_ucgen_desen), counting time, best of 3.
+16 threads   1e7 0.0078   1e8 0.0558   1e9 0.6597   1e10 9.3794
+1 thread     1e7 0.0267   1e8 0.3361   1e9 4.5579
+plain version in the same session   1e8 0.1019 (16) 0.8381 (1)   1e9 1.4184 (16) 12.1961 (1)
+primesieve --time 1e10   17.947 (t16 3.098)
+
+Timings measured again, smallest / median / largest.
+nasal_sayim     1e9 0.0367 / 0.0371 / 0.0372    1e10 0.2023 / 0.2030 / 0.2037    1e11 1.1406 / 1.1421 / 1.1437
+nasal_meissel   1e11 0.2193 / 0.2193 / 0.2216   1e12 2.2666 / 2.2695 / 2.2807    1e13 18.67
+nasal_yaprak 16 1e12 0.0822 / 0.0888 / 0.0968   1e13 0.3585 / 0.3671 / 0.4373    1e14 1.8832 / 1.9110 / 1.9531
+primecount      1e12 0.064 (t16 0.013)          1e13 0.263 (t16 0.043)           1e14 1.071 (t16 0.150)
+The 1e12 row of the second table was corrected from these (leaf engine 0.137 to 0.089, primecount 16 from 0.030 to 0.013).
