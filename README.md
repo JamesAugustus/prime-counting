@@ -8,27 +8,31 @@ Türkçe [`README_TR.md`](README_TR.md)
 
 ## My method
 
-Every prime is a gear, and every gear is a counter that only adds and takes back. The processor and the graphics card work together. The processor hands out the starting places once and reads the last window, the cores of the graphics card do the counting, and the counts meet in a second triangle.
+Every prime is a gear, and every gear is a counter that only adds and takes back. The counters run either on a graphics card or on the processor, and the counts meet in a second triangle. The results are given separately below.
 
 ```
-1. coordinate   the CPU tells each core, once, where every gear first lands in its first window
+1. coordinate   each core is told, once, where every gear G first lands in its first window
+                G is a gear, a prime up to the root.  L is the length of a window.  k is where the gear lands next
 2. slide        k ← k + G        inside the window, each landing closes a gate
                 k ← k − L        at its end, what is left is the start in the next window
 3. count        the open gates of the window are counted
 4. triangle     T[s][i] = T[s−1][2i] + T[s−1][2i+1]      every cell is the sum of the two below it
-5. descent      n ≤ T[left]  go left,   otherwise  n ← n − T[left]  and go right
+5. descent      n ≤ T[left]  go left,   otherwise  n ← n − T[left]  and go right        T[left] is the left child, T[s−1][2i]
 ```
 
-There is no division and no multiplication on the graphics card. The n-th prime is read by walking down the triangle, and the CPU scans only the last window.
+Inside a window there is no division and no multiplication. The n-th prime is read by walking down the triangle, and only the last window is scanned number by number.
 
-Measured on 1 December 2026 (Ryzen 7 9700X, Radeon RX 9060 XT), seconds, each program's own timer. primesieve 12.12 is the referee.
+Measured on 1 December 2026, seconds, the counting itself by each program's own timer. The machine is a Ryzen 7 9700X (8 cores, 16 threads) with a Radeon RX 9060 XT 16 GB. primesieve 12.12 is the referee.
 
-| n | the n-th prime | my method, counting on the graphics card | my method, whole program (processor and card) | calendar gear, 1 core | primesieve, 1 core | primesieve, 16 |
+| n | the n-th prime | my method, graphics card | my method, processor, 16 threads | my method, processor, 1 thread | primesieve, 1 thread | primesieve, 16 threads |
 |---|---|---|---|---|---|---|
-| 10⁷ | 179 424 673 | 0.0076 | 0.115 | 0.656 | 0.006 | 0.002 |
-| 10⁸ | 2 038 074 743 | 0.086 | 0.424 | 7.71 | 0.105 | 0.016 |
+| 10⁷ | 179 424 673 | 0.0076 | 0.016 | 0.067 | 0.006 | 0.002 |
+| 10⁸ | 2 038 074 743 | 0.086 | 0.115 | 0.872 | 0.105 | 0.016 |
+| 10⁹ | 22 801 763 489 |  | 1.49 | 12.20 | 1.318 | 0.224 |
 
-On the graphics card the work is in the same class as primesieve on one core, and behind primesieve on 16 threads. The whole program is slower, since starting the card costs about a third of a second. This version reaches primes up to 4·10⁹. The calendar gear is the same counter on the CPU, where each gear keeps its next landing.
+The gain is the method, not the speed. The same counters run on the graphics card and on the processor, and inside a window there is no division and no multiplication. In speed the graphics card is level with primesieve on one thread and about 5 times behind primesieve on 16 threads. On the processor my method is about 8 times behind primesieve at the same thread count. The graphics card version reaches primes up to 4·10⁹. Starting the graphics card costs about a third of a second, so for one question the processor version finishes first (0.128 s against 0.424 s for the whole program at 10⁸).
+
+The gears are the primes up to the root, and they are found first. The triangle is small. Its leaves are the windows, not the numbers, 16 277 of them at 10⁸, about 250 KB with all levels. Each core holds one window of 8 KB.
 
 What is known in it. Sieving in windows is the segmented sieve, and a tree of sums walked from the top is a known structure. The arrangement here, coordinates handed out once, counters that only add and take back, and the counts gathered in a triangle on the card, was not found in the sources I read. It may be known.
 
@@ -76,6 +80,7 @@ The row for 10¹⁶ was measured on 30 November 2026, as whole program time. The
 
 | program | what | build and run |
 |---|---|---|
+| [`programs/nasal_ucgen.c`](programs/nasal_ucgen.c) | my method on the processor, the same five steps | `gcc -O2 -march=native -fopenmp nasal_ucgen.c -o ucgen -lm && ./ucgen 100000000 16` |
 | [`programs/gpu/`](programs/gpu/) | my method on the graphics card (Vulkan), `gpu_nasal2.c` with the kernels `sayac2.comp` and `toplam.comp` | `glslc -O --target-env=vulkan1.2 sayac2.comp -o sayac2.spv && glslc -O --target-env=vulkan1.2 toplam.comp -o toplam.spv && gcc -O2 gpu_nasal2.c -o gpu_nasal2 -lvulkan -lm && ./gpu_nasal2 100000000` |
 | [`programs/nasal_takvim.c`](programs/nasal_takvim.c) | the calendar gear, a sieve where each gear keeps its next landing | `gcc -O2 nasal_takvim.c -o takvim -lm && ./takvim 10000000` |
 | [`programs/nasal_sayim_v1.c`](programs/nasal_sayim_v1.c) | counting of counting, first version | `gcc -O2 nasal_sayim_v1.c -o sayim_v1 -lm && ./sayim_v1 1000000000` |

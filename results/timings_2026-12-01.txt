@@ -48,3 +48,10 @@ My method on the card (gpu_nasal2), built from the files in programs/gpu.
 ./gpu_nasal2 10000000    on the card 0.0076   whole program 0.115   1442 windows, 12 levels
 ./gpu_nasal2 100000000   on the card 0.0860   whole program 0.424   16277 windows, 2048 cores x 8 windows, 15 levels
 primesieve --time 1e7  0.006 (t16 0.002)
+
+My method on the processor (nasal_ucgen), counting time and whole program.
+1 thread    1e7 0.0673 / 0.084    1e8 0.8717 / 0.885    1e9 12.2006 / 12.280
+16 threads  1e7 0.0160 / 0.033    1e8 0.1147 / 0.128    1e9 1.4915 / 1.571
+primesieve --time 1e9  1.318 (t16 0.224)
+checked against a sieve for n = 6 .. 300 and 40 random n below 5 000 000, 0 wrong
+Ryzen 7 9700X is 8 cores, 16 threads. Radeon RX 9060 XT 16 GB.

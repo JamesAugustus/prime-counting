@@ -8,27 +8,31 @@ English [`README.md`](README.md)
 
 ## Benim yöntemim
 
-Her asal bir dişlidir, her dişli de yalnız toplayan ve geri alan bir sayaçtır. İşlemci ile ekran kartı birlikte çalışır. İşlemci başlangıç yerlerini bir kez dağıtır ve son pencereyi okur, saymayı ekran kartının çekirdekleri yapar, sayımlar ikinci bir üçgende buluşur.
+Her asal bir dişlidir, her dişli de yalnız toplayan ve geri alan bir sayaçtır. Sayaçlar ya ekran kartında ya işlemcide çalışır, sayımlar ikinci bir üçgende buluşur. Sonuçlar aşağıda ayrı ayrı verilmiştir.
 
 ```
-1. koordinat    CPU her çekirdeğe, bir kez, her dişlinin ilk penceresinde ilk nereye düştüğünü söyler
+1. koordinat    her çekirdeğe, bir kez, her G dişlisinin ilk penceresinde ilk nereye düştüğü söylenir
+                G bir dişli, köke kadar bir asal.  L pencerenin uzunluğu.  k dişlinin bir sonraki düşeceği yer
 2. kaydırma     k ← k + G        pencere içinde, her düşüş bir kapıyı kapatır
                 k ← k − L        pencerenin sonunda, kalan bir sonraki pencerenin başıdır
 3. sayım        pencerenin açık kapıları sayılır
 4. üçgen        T[s][i] = T[s−1][2i] + T[s−1][2i+1]      her göz altındaki iki gözün toplamıdır
-5. iniş         n ≤ T[sol]  ise sola,   değilse  n ← n − T[sol]  ve sağa
+5. iniş         n ≤ T[sol]  ise sola,   değilse  n ← n − T[sol]  ve sağa        T[sol] sol çocuktur, T[s−1][2i]
 ```
 
-Ekran kartında bölme de çarpma da yoktur. n'inci asal üçgenden aşağı inilerek okunur, CPU yalnız son pencereyi tarar.
+Pencere içinde bölme de çarpma da yoktur. n'inci asal üçgenden aşağı inilerek okunur, yalnız son pencere sayı sayı taranır.
 
-1 Aralık 2026'da ölçüldü (Ryzen 7 9700X, Radeon RX 9060 XT), saniye, her programın kendi saatiyle. Hakem primesieve 12.12.
+1 Aralık 2026'da ölçüldü, saniye, sayımın kendisi her programın kendi saatiyle. Makine Ryzen 7 9700X (8 çekirdek, 16 iş parçacığı) ve Radeon RX 9060 XT 16 GB. Hakem primesieve 12.12.
 
-| n | n'inci asal | yöntemim, ekran kartındaki sayım | yöntemim, programın tamamı (işlemci ve kart) | takvimli dişli, 1 çekirdek | primesieve, 1 çekirdek | primesieve, 16 |
+| n | n'inci asal | yöntemim, ekran kartı | yöntemim, işlemci, 16 iş parçacığı | yöntemim, işlemci, 1 iş parçacığı | primesieve, 1 iş parçacığı | primesieve, 16 iş parçacığı |
 |---|---|---|---|---|---|---|
-| 10⁷ | 179 424 673 | 0,0076 | 0,115 | 0,656 | 0,006 | 0,002 |
-| 10⁸ | 2 038 074 743 | 0,086 | 0,424 | 7,71 | 0,105 | 0,016 |
+| 10⁷ | 179 424 673 | 0,0076 | 0,016 | 0,067 | 0,006 | 0,002 |
+| 10⁸ | 2 038 074 743 | 0,086 | 0,115 | 0,872 | 0,105 | 0,016 |
+| 10⁹ | 22 801 763 489 |  | 1,49 | 12,20 | 1,318 | 0,224 |
 
-Ekran kartında yapılan iş tek çekirdekli primesieve ile aynı sınıftadır, 16 iş parçacıklı primesieve'in gerisindedir. Programın tamamı daha yavaştır, çünkü ekran kartını başlatmak saniyenin üçte biri kadar sürer. Bu sürüm 4·10⁹'a kadarki asallara ulaşır. Takvimli dişli aynı sayacın işlemcideki hâlidir, her dişli bir sonraki düşeceği yeri tutar.
+Kazanç hızda değil, yöntemdedir. Aynı sayaçlar hem ekran kartında hem işlemcide çalışır, pencere içinde bölme de çarpma da yoktur. Hızda ekran kartı tek iş parçacıklı primesieve ile başa baştır, 16 iş parçacıklı primesieve'in yaklaşık 5 kat gerisindedir. İşlemcide yöntemim, aynı iş parçacığı sayısında primesieve'in yaklaşık 8 kat gerisindedir. Ekran kartı sürümü 4·10⁹'a kadarki asallara ulaşır. Ekran kartını başlatmak saniyenin üçte biri kadar sürer, bu yüzden tek bir soru için işlemci sürümü önce bitirir (10⁸'de programın tamamı 0,128 sn'ye 0,424 sn).
+
+Dişliler köke kadarki asallardır ve önce bulunur. Üçgen küçüktür. Yaprakları sayılar değil pencerelerdir, 10⁸'de 16 277 tane, bütün katlarıyla yaklaşık 250 KB. Her çekirdek 8 KB'lık tek bir pencere tutar.
 
 İçinde bilinen ne var. Pencere pencere elemek parçalı elektir, tepeden inilerek okunan toplam ağacı da bilinen bir yapıdır. Buradaki düzen, yani koordinatın bir kez verilmesi, yalnız toplayan ve geri alan sayaçlar ve sayımların ekran kartında bir üçgende toplanması, okuduğum kaynaklarda bulunmadı. Bilinen olabilir.
 
