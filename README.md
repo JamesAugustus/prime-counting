@@ -48,7 +48,7 @@ The row for 10¹⁶ was measured on 30 November 2026, as whole program time. The
 ## What this is and what it is not
 
 1. The race with primesieve is on one question, which number is the n-th prime. primesieve produces every prime on the way, the count does not. For listing primes primesieve remains the tool.
-2. The method is a known line. Legendre 1808, Meissel 1870, and the table form is known as Lucy's (2012). I came to it by asking what happens when the gear count is put inside Pascal's triangle. What is mine is that road, the language of gears and gates, and the programs.
+2. The method is known, in exactly this form. The table and its update line are the method posted by Lucy_Hedgehog in the Project Euler forum, there `S[v] -= S[v//p] - S[p-1]` with the same meaning of `S`. Behind it stands the recurrence of Legendre (1808) and the work of Meissel (1870). I came to it by asking what happens when the gear count is put inside Pascal's triangle. What is mine is that road, the language of gears and gates, and the programs. The formula is not.
 3. primecount is far ahead at every size. On one core it answers the 10¹¹-th prime 74 times faster than the count (0.016 s against 1.177 s). My leaf engine on 16 threads does not reach primecount on one thread (0.398 s against 0.266 s at 10¹³), and against primecount on 16 threads it is 8 times behind at 10¹³ and 31 times at 10¹⁶. The distance grows with n. primecount uses the methods of Deléglise and Rivat and of Gourdon.
 4. The leaf engine uses no library. primecount was only the referee.
 

@@ -3,7 +3,7 @@
 // Her dişli p sırayla tabloya bir kez dokunur, Pascal kuralına benzer bir toplama ile:
 //     S[v] ← S[v] − ( S[v/p] − S[p−1] )      (v ≥ p²)
 // En sonda S[x] = π(x), x'e kadar asal sayısı. Sayılanların sayısı tutulur, asallar listelenmez.
-// (Bilinen yöntem: Legendre 1808, Meissel 1870, bu biçimi "Lucy" 2012. Bu programda dişli diliyle yazıldı.)
+// (Bilinen yöntem: Legendre 1808, Meissel 1870, bu biçimi Lucy_Hedgehog, Project Euler forumu. Bu programda dişli diliyle yazıldı.)
 // n. asal: önce tahmin g, sonra π(g) bu sayımla, kalan küçük aralık dişli eleğiyle.
 #include <stdio.h>
 #include <stdlib.h>

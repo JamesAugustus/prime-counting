@@ -48,7 +48,7 @@ Daha büyük n, Meissel katıyla ve kendi motorumla (yapraklar, 30 030 evren des
 ## Bu nedir, ne değildir
 
 1. Primesieve ile yarış tek bir soruda, n'inci asal hangi sayıdır. Primesieve yoldaki her asalı üretir, sayım üretmez. Asalları listelemek için primesieve yerinde durur.
-2. Yöntem bilinen bir çizgidir. Legendre 1808, Meissel 1870, tablo biçimi Lucy'ninki olarak bilinir (2012). Ben buna, dişli sayımı Pascal üçgeninin içine konursa ne olur diye sorarak vardım. Benim olan o yol, dişli ve kapı dili ve programlardır.
+2. Yöntem bilinir, tam olarak bu biçimiyle. Tablo ve güncelleme satırı, Lucy_Hedgehog'un Project Euler forumunda yazdığı yöntemdir, orada `S[v] -= S[v//p] - S[p-1]`, `S`'nin anlamı da aynı. Arkasında Legendre'ın özyinelemesi (1808) ve Meissel'in çalışması (1870) durur. Ben buna, dişli sayımı Pascal üçgeninin içine konursa ne olur diye sorarak vardım. Benim olan o yol, dişli ve kapı dili ve programlardır. Formül benim değildir.
 3. Primecount her büyüklükte çok öndedir. Tek çekirdekte 10¹¹. asalı sayımdan 74 kat hızlı verir (0,016 sn'ye 1,177 sn). Yaprak motorum 16 iş parçacığıyla tek iş parçacıklı primecount'a yetişemez (10¹³'te 0,398 sn'ye 0,266 sn), 16 iş parçacıklı primecount'un ise 10¹³'te 8 kat, 10¹⁶'da 31 kat gerisindedir. Fark n ile büyür. Primecount, Deléglise ile Rivat'ın ve Gourdon'un yöntemlerini kullanır.
 4. Yaprak motoru kütüphane kullanmaz. Primecount yalnız hakemdi.
 
