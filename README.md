@@ -6,6 +6,8 @@ Which number is the n-th prime. First my own method, gears as counters that only
 
 Türkçe [`README_TR.md`](README_TR.md)
 
+[![The n-th prime with counters](https://raw.githubusercontent.com/JamesAugustus/prime-numbers/main/figures/cards/EN/10_nth_prime_with_counters.png)](#my-method)
+
 ## My method
 
 Every prime is a gear, and every gear is a counter that only adds and takes back. The counters run either on a graphics card or on the processor, and the counts meet in a second triangle. The results are given separately below.
@@ -89,6 +91,10 @@ The row for 10¹⁶ was measured on 30 November 2026, as whole program time. The
 | [`programs/nasal_yaprak.c`](programs/nasal_yaprak.c) | the leaf engine, 16 threads | `gcc -O2 -march=native -fopenmp nasal_yaprak.c -o yaprak -lm && ./yaprak 10000000000000 16` |
 
 Each program takes n and prints the n-th prime and its time. Program comments and outputs are in Turkish. The raw timing lines are in [`results/`](results/).
+
+## Pictures
+
+The two cards of this work, my method and the known shortcut, are kept with the other formula cards in [prime-numbers/figures/cards](https://github.com/JamesAugustus/prime-numbers/tree/main/figures/cards), in English and in Turkish.
 
 ## License
 

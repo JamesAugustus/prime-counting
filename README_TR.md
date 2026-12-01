@@ -6,6 +6,8 @@ n'inci asal hangi sayıdır. Önce kendi yöntemim, yalnız toplayan ve geri ala
 
 English [`README.md`](README.md)
 
+[![Sayaçlarla n'inci asal](https://raw.githubusercontent.com/JamesAugustus/prime-numbers/main/figures/cards/TR/10_sayaclarla_n_asal.png)](#benim-yöntemim)
+
 ## Benim yöntemim
 
 Her asal bir dişlidir, her dişli de yalnız toplayan ve geri alan bir sayaçtır. Sayaçlar ya ekran kartında ya işlemcide çalışır, sayımlar ikinci bir üçgende buluşur. Sonuçlar aşağıda ayrı ayrı verilmiştir.
@@ -79,6 +81,10 @@ Daha büyük n, Meissel katıyla ve kendi motorumla (yapraklar, 30 030 evren des
 ## Programlar
 
 Tablo ve derleme satırları [`README.md`](README.md) içinde. Her program n alır, n'inci asalı ve süresini yazar. Program açıklamaları ve çıktıları Türkçedir. Ham süre satırları [`results/`](results/) içinde.
+
+## Resimler
+
+Bu çalışmanın iki kartı, kendi yöntemim ve bilinen kestirme, öbür formül kartlarıyla birlikte [prime-numbers/figures/cards](https://github.com/JamesAugustus/prime-numbers/tree/main/figures/cards) içinde durur, İngilizce ve Türkçe.
 
 ## Lisans
 
