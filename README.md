@@ -16,6 +16,10 @@ Türkçe [`README_TR.md`](README_TR.md)
 | [My fastest engine](#my-fastest-engine-the-leaf-engine) | the leaf engine, it counts the primes instead of visiting them | the program is mine, without a library. The formula is the known one of Meissel, Lehmer, Lagarias, Miller and Odlyzko | the 10⁹-th prime in 0.004 s, and 0.224 s with primesieve on 16 threads. primecount is ahead |
 | [The known shortcut](#the-known-shortcut-for-comparison) | counting of counting, one update line | not mine. It is Lucy_Hedgehog's method, here for comparison | at 10¹¹ about 220 times faster than primesieve on one core |
 
+## How I got here
+
+I came to all of this by hand, from gears and Pascal's triangle. On the way I arrived at methods that others found long ago, and I found one of my own. I keep rediscovering theirs by hand and trying new things on top of them. The questions I have carried since childhood were answered by these people long before me, and I have great respect for all of them. This repository shows the path, and says at each step whose the idea is.
+
 ## My method
 
 Every prime is a gear, and every gear is a counter that only adds and takes back. The counters run either on a graphics card or on the processor, and the counts meet in a second triangle. The results are given separately below.

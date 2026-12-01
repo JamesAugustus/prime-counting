@@ -16,6 +16,10 @@ English [`README.md`](README.md)
 | [En hızlı motorum](#en-hızlı-motorum-yaprak-motoru) | yaprak motoru, asalları gezmek yerine sayar | program benim, kütüphanesiz. Formül Meissel, Lehmer, Lagarias, Miller ve Odlyzko'nun bilinen formülü | 10⁹. asal 0,004 sn, 16 iş parçacıklı primesieve'de 0,224 sn. Primecount önde |
 | [Bilinen kestirme](#bilinen-kestirme-kıyas-için) | sayımın sayımı, tek güncelleme satırı | benim değil. Lucy_Hedgehog'un yöntemi, burada kıyas için | 10¹¹'de tek çekirdekli primesieve'den yaklaşık 220 kat hızlı |
 
+## Buraya nasıl geldim
+
+Bunların hepsine elimle geldim, dişlilerden ve Pascal üçgeninden. Yolda başkalarının çoktan bulduğu yöntemlere vardım, bir yöntem de kendim buldum. Onlarınkini elimle yeniden keşfedip üstünde yeni şeyler deniyorum. Çocukluğumdan beri aklımdan çıkmayan soruları bu insanlar benden çok önce çözmüş, hepsine saygım büyük. Bu depo o yolu gösterir, her adımda fikrin kimin olduğunu da söyler.
+
 ## Benim yöntemim
 
 Her asal bir dişlidir, her dişli de yalnız toplayan ve geri alan bir sayaçtır. Sayaçlar ya ekran kartında ya işlemcide çalışır, sayımlar ikinci bir üçgende buluşur. Sonuçlar aşağıda ayrı ayrı verilmiştir.
