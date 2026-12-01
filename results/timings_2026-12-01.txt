@@ -43,3 +43,8 @@ primesieve --time  1e8 0.105 (t16 0.016)   1e9 1.313 (t16 0.233)
 primecount --time -t 1   1e8 0.000   1e9 0.001   1e10 0.004   1e11 0.016   1e12 0.064   1e13 0.266   1e14 1.075
 primecount --time -t 16  1e11 0.006   1e12 0.030   1e13 0.049   1e14 0.156
 process start alone, about 0.0015 s
+
+My method on the card (gpu_nasal2), built from the files in programs/gpu.
+./gpu_nasal2 10000000    on the card 0.0076   whole program 0.115   1442 windows, 12 levels
+./gpu_nasal2 100000000   on the card 0.0860   whole program 0.424   16277 windows, 2048 cores x 8 windows, 15 levels
+primesieve --time 1e7  0.006 (t16 0.002)

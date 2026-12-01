@@ -2,24 +2,46 @@
 
 James Augustus · ORCID [0009-0002-7286-7730](https://orcid.org/0009-0002-7286-7730) · Aralık 2026 · sürüm 1.0
 
-n'inci asal hangi sayıdır, yoldaki her sayıyı elemeden. Sayımlar sayılır, Pascal kuralının biçimiyle, son boşluğu da önceki asallar tek seferde temizler. Beş küçük C programı, her biri tek dosya, ölçümleriyle.
+n'inci asal hangi sayıdır. Önce kendi yöntemim, yalnız toplayan ve geri alan sayaçlar olarak dişliler, ekran kartında, sayımlar ikinci bir üçgende toplanır. Sonra kıyas için, elemeden sayan bilinen kestirme ve en iyi programın ne kadar önde olduğu. Küçük programlar, her biri tek dosya, ölçümleriyle.
 
 English [`README.md`](README.md)
 
-## Fikir
+## Benim yöntemim
+
+Her asal bir dişlidir, her dişli de yalnız toplayan ve geri alan bir sayaçtır. Sayma ekran kartında yapılır, sayımlar ikinci bir üçgende buluşur.
+
+```
+1. koordinat    CPU her çekirdeğe, bir kez, her dişlinin ilk penceresinde ilk nereye düştüğünü söyler
+2. kaydırma     k ← k + G        pencere içinde, her düşüş bir kapıyı kapatır
+                k ← k − L        pencerenin sonunda, kalan bir sonraki pencerenin başıdır
+3. sayım        pencerenin açık kapıları sayılır
+4. üçgen        T[s][i] = T[s−1][2i] + T[s−1][2i+1]      her göz altındaki iki gözün toplamıdır
+5. iniş         n ≤ T[sol]  ise sola,   değilse  n ← n − T[sol]  ve sağa
+```
+
+Kartta bölme de çarpma da yoktur. n'inci asal üçgenden aşağı inilerek okunur, CPU yalnız son pencereyi tarar.
+
+1 Aralık 2026'da ölçüldü (Ryzen 7 9700X, Radeon RX 9060 XT), saniye, her programın kendi saatiyle. Hakem primesieve 12.12.
+
+| n | n'inci asal | yöntemim, kartta | yöntemim, programın tamamı | takvimli dişli, 1 çekirdek | primesieve, 1 çekirdek | primesieve, 16 |
+|---|---|---|---|---|---|---|
+| 10⁷ | 179 424 673 | 0,0076 | 0,115 | 0,656 | 0,006 | 0,002 |
+| 10⁸ | 2 038 074 743 | 0,086 | 0,424 | 7,71 | 0,105 | 0,016 |
+
+Kartta yapılan iş tek çekirdekli primesieve ile aynı sınıftadır, 16 iş parçacıklı primesieve'in gerisindedir. Programın tamamı daha yavaştır, çünkü kartı başlatmak saniyenin üçte biri kadar sürer. Bu sürüm 4·10⁹'a kadarki asallara ulaşır. Takvimli dişli aynı sayacın işlemcideki hâlidir, her dişli bir sonraki düşeceği yeri tutar.
+
+İçinde bilinen ne var. Pencere pencere elemek parçalı elektir, tepeden inilerek okunan toplam ağacı da bilinen bir yapıdır. Buradaki düzen, yani koordinatın bir kez verilmesi, yalnız toplayan ve geri alan sayaçlar ve sayımların kartta bir üçgende toplanması, okuduğum kaynaklarda bulunmadı. Bilinen olabilir.
+
+## Bilinen kestirme, kıyas için
+
+Elemeden saymak. Bu formül benim değildir, aşağıda 2. maddeye bak.
 
 ```
 S[v] ← S[v] − ( S[v/p] − S[p − 1] )        her dişli p bir kez dokunur, v ≥ p² için
 S[x] = π(x)
 ```
 
-`S[v]`, `v`'ye kadar kaç sayının kapısının hâlâ açık olduğudur. `v` yalnız `x/i` değerlerini gezer, yaklaşık `2√x` tane. Her dişli `p` tabloya bir kez dokunur, önceki iki gözün farkıyla, Pascal kuralının biçimiyle. Sonunda `S[x]`, `x`'e kadarki asal sayısıdır. Asal listesi tutulmaz.
-
-n'inci asal için önce bir tahmin `g`, sonra bu sayımla `π(g)`, sonra kalan küçük boşluk. O boşluğu köküne kadarki dişliler tek seferde temizler, çünkü önceki asallar sonrakilere yardım eder.
-
-## Ölçümler
-
-Aynı makine (Ryzen 7 9700X, 16 iş parçacığı), aynı soru, her programın kendi saatiyle saniye, tek koşu, 1 Aralık 2026'da ölçüldü. Hakemler primesieve 12.12 ve primecount 8.1. Bütün cevaplar her tarafta aynı.
+`S[v]`, `v`'ye kadar kaç sayının kapısının hâlâ açık olduğudur. n'inci asal için önce bir tahmin `g`, sonra bu sayımla `π(g)`, sonra kalan küçük boşluk, köküne kadarki dişlilerle tek seferde temizlenir.
 
 | n | n'inci asal | takvimli dişli, 1 çekirdek | sayımın sayımı, 1 çekirdek | primesieve, 1 çekirdek | primesieve, 16 | primecount, 1 çekirdek |
 |---|---|---|---|---|---|---|
@@ -29,9 +51,7 @@ Aynı makine (Ryzen 7 9700X, 16 iş parçacığı), aynı soru, her programın k
 | 10¹⁰ | 252 097 800 623 |  | 0,208 | 17,97 | 3,02 | 0,004 |
 | 10¹¹ | 2 760 727 302 517 |  | 1,177 | 262,0 | 41,25 | 0,016 |
 
-10¹¹'de sayım tek çekirdekle, tek çekirdekli primesieve'den yaklaşık 220 kat, 16 iş parçacıklı primesieve'den 35 kat hızlı cevap verir. Tek çekirdekli primecount ise sayımdan 74 kat hızlı cevap verir.
-
-Hızlandıran adım. İlk sürüm zamanının neredeyse hepsini son boşluğu taramakta harcıyordu. Boşluğu önceki asallarla temizlemek 10⁹. asalı 3,39 sn'den 0,039 sn'ye indirdi.
+10¹¹'de sayım tek çekirdekle, tek çekirdekli primesieve'den yaklaşık 220 kat, 16 iş parçacıklı primesieve'den 35 kat hızlı cevap verir. Tek çekirdekli primecount ise sayımdan 74 kat hızlı cevap verir. Son boşluğu önceki asallarla temizlemek 10⁹. asalı 3,39 sn'den 0,039 sn'ye indirdi.
 
 Daha büyük n, Meissel katıyla ve kendi motorumla (yapraklar, 30 030 evren deseni, 64'lük gruplar üstünde sayaç ağacı).
 

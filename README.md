@@ -2,24 +2,46 @@
 
 James Augustus · ORCID [0009-0002-7286-7730](https://orcid.org/0009-0002-7286-7730) · December 2026 · version 1.0
 
-Which number is the n-th prime, without sieving every number on the way. The counts are counted, in the shape of Pascal's rule, and the earlier primes clear the last gap in one pass. Five small C programs, each one file, with the measurements.
+Which number is the n-th prime. First my own method, gears as counters that only add and take back, running on a graphics card, with the counts gathered in a second triangle. Then, for comparison, the known shortcut that counts without sieving, and how far ahead the best program is. Small programs, each one file, with the measurements.
 
 Türkçe [`README_TR.md`](README_TR.md)
 
-## The idea
+## My method
+
+Every prime is a gear, and every gear is a counter that only adds and takes back. The counting runs on a graphics card, and the counts meet in a second triangle.
+
+```
+1. coordinate   the CPU tells each core, once, where every gear first lands in its first window
+2. slide        k ← k + G        inside the window, each landing closes a gate
+                k ← k − L        at its end, what is left is the start in the next window
+3. count        the open gates of the window are counted
+4. triangle     T[s][i] = T[s−1][2i] + T[s−1][2i+1]      every cell is the sum of the two below it
+5. descent      n ≤ T[left]  go left,   otherwise  n ← n − T[left]  and go right
+```
+
+There is no division and no multiplication on the card. The n-th prime is read by walking down the triangle, and the CPU scans only the last window.
+
+Measured on 1 December 2026 (Ryzen 7 9700X, Radeon RX 9060 XT), seconds, each program's own timer. primesieve 12.12 is the referee.
+
+| n | the n-th prime | my method, on the card | my method, whole program | calendar gear, 1 core | primesieve, 1 core | primesieve, 16 |
+|---|---|---|---|---|---|---|
+| 10⁷ | 179 424 673 | 0.0076 | 0.115 | 0.656 | 0.006 | 0.002 |
+| 10⁸ | 2 038 074 743 | 0.086 | 0.424 | 7.71 | 0.105 | 0.016 |
+
+On the card the work is in the same class as primesieve on one core, and behind primesieve on 16 threads. The whole program is slower, since starting the card costs about a third of a second. This version reaches primes up to 4·10⁹. The calendar gear is the same counter on the CPU, where each gear keeps its next landing.
+
+What is known in it. Sieving in windows is the segmented sieve, and a tree of sums walked from the top is a known structure. The arrangement here, coordinates handed out once, counters that only add and take back, and the counts gathered in a triangle on the card, was not found in the sources I read. It may be known.
+
+## The known shortcut, for comparison
+
+Counting without sieving. This formula is not mine, see point 2 below.
 
 ```
 S[v] ← S[v] − ( S[v/p] − S[p − 1] )        one touch per gear p, for v ≥ p²
 S[x] = π(x)
 ```
 
-`S[v]` is how many numbers up to `v` still have an open gate. `v` runs only over the values `x/i`, about `2√x` of them. Every gear `p` touches the table once, with a difference of two earlier entries, the same shape as Pascal's rule. At the end `S[x]` is the number of primes up to `x`. No list of primes is kept.
-
-For the n-th prime, first a guess `g`, then `π(g)` with this count, then the small gap that is left. That gap is cleared in one pass by the gears up to its root, since the earlier primes help the later ones.
-
-## Measurements
-
-Same machine (Ryzen 7 9700X, 16 threads), same question, seconds by each program's own timer, single runs, measured on 1 December 2026. primesieve 12.12 and primecount 8.1 are the referees. Every answer is the same on all sides.
+`S[v]` is how many numbers up to `v` still have an open gate. For the n-th prime, first a guess `g`, then `π(g)` with this count, then the small gap that is left, cleared in one pass by the gears up to its root.
 
 | n | the n-th prime | calendar gear, 1 core | counting of counting, 1 core | primesieve, 1 core | primesieve, 16 | primecount, 1 core |
 |---|---|---|---|---|---|---|
@@ -29,9 +51,7 @@ Same machine (Ryzen 7 9700X, 16 threads), same question, seconds by each program
 | 10¹⁰ | 252 097 800 623 |  | 0.208 | 17.97 | 3.02 | 0.004 |
 | 10¹¹ | 2 760 727 302 517 |  | 1.177 | 262.0 | 41.25 | 0.016 |
 
-At 10¹¹ the count on one core answers about 220 times faster than primesieve on one core, and 35 times faster than primesieve on 16. primecount on one core answers 74 times faster than the count.
-
-The step that made it fast. The first version spent nearly all its time scanning the last gap. Clearing the gap with the earlier primes took the 10⁹-th prime from 3.39 s to 0.039 s.
+At 10¹¹ the count on one core answers about 220 times faster than primesieve on one core, and 35 times faster than primesieve on 16. primecount on one core answers 74 times faster than the count. Clearing the last gap with the earlier primes took the 10⁹-th prime from 3.39 s to 0.039 s.
 
 Larger n, with the Meissel layer and with my own engine (leaves, wheel pattern 30 030, a counter tree over groups of 64).
 
@@ -56,6 +76,7 @@ The row for 10¹⁶ was measured on 30 November 2026, as whole program time. The
 
 | program | what | build and run |
 |---|---|---|
+| [`programs/gpu/`](programs/gpu/) | my method on the card (Vulkan), `gpu_nasal2.c` with the kernels `sayac2.comp` and `toplam.comp` | `glslc -O --target-env=vulkan1.2 sayac2.comp -o sayac2.spv && glslc -O --target-env=vulkan1.2 toplam.comp -o toplam.spv && gcc -O2 gpu_nasal2.c -o gpu_nasal2 -lvulkan -lm && ./gpu_nasal2 100000000` |
 | [`programs/nasal_takvim.c`](programs/nasal_takvim.c) | the calendar gear, a sieve where each gear keeps its next landing | `gcc -O2 nasal_takvim.c -o takvim -lm && ./takvim 10000000` |
 | [`programs/nasal_sayim_v1.c`](programs/nasal_sayim_v1.c) | counting of counting, first version | `gcc -O2 nasal_sayim_v1.c -o sayim_v1 -lm && ./sayim_v1 1000000000` |
 | [`programs/nasal_sayim.c`](programs/nasal_sayim.c) | counting of counting, with the gap cleared by the earlier primes | `gcc -O2 nasal_sayim.c -o sayim -lm && ./sayim 100000000000` |

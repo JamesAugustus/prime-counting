@@ -1,0 +1,34 @@
+#version 450
+// sayac2.comp (30 Kasım 2026). Son yöntem.
+// CPU her çekirdeğe başlangıç koordinatını (her dişlinin ilk pencerede nereden başlayacağını) bir kez verir.
+// Çekirdek kendi sütunundaki pencereleri sırayla geçer. Dişli pencereyi aşınca kaldığı yer bir sonraki pencerenin
+// başlangıcıdır (q − pencere boyu). Bölme yok, çarpma yok, yalnız toplama ve çıkarma.
+layout(local_size_x = 256) in;
+layout(std430, binding = 0) readonly buffer Disliler { uint G[]; };
+layout(std430, binding = 1) buffer Konum { uint o[]; };          // o[c*nG + t] = dişli t'nin, çekirdek c'nin şu anki penceresindeki ilk vuruşu (tek sayı sırası)
+layout(std430, binding = 2) writeonly buffer Sayim { uint sayim[]; };
+layout(push_constant) uniform P { uint nG; uint parca; uint kac; uint nseg; } pc;   // kac: her çekirdeğin ardışık pencere sayısı
+shared uint bit[2048];
+shared uint top;
+void main() {
+    uint c = gl_WorkGroupID.x, lid = gl_LocalInvocationID.x;
+    for (uint s = 0u; s < pc.kac; s++) {
+        uint seg = c * pc.kac + s;
+        if (seg >= pc.nseg) return;
+        for (uint w = lid; w < pc.parca / 32u; w += 256u) bit[w] = 0u;
+        if (lid == 0u) top = 0u;
+        barrier();
+        for (uint t = lid; t < pc.nG; t += 256u) {
+            uint k = o[c * pc.nG + t], adim = G[t];            // tek sayı sırası üzerinde adım = p
+            for (; k < pc.parca; k += adim) atomicOr(bit[k >> 5], 1u << (k & 31u));
+            o[c * pc.nG + t] = k - pc.parca;                    // kaydırma: kalan, bir sonraki pencerenin başı
+        }
+        barrier();
+        uint say = 0u;
+        for (uint w = lid; w < pc.parca / 32u; w += 256u) say += bitCount(~bit[w]);
+        atomicAdd(top, say);
+        barrier();
+        if (lid == 0u) sayim[seg] = top;
+        barrier();
+    }
+}
