@@ -32,3 +32,14 @@ primecount 1e12 -n -t 1                 0.069   -t 16  0.027
 primecount 1e13 -n -t 1                 0.268   -t 16  0.063
 primecount 1e14 -n -t 1                 1.087   -t 16  0.169
 ./takvim 100000000                      7.71   100000000. asal = 2038074743
+
+Second pass, each program's own timer (the tables in the README use these).
+
+./sayim 1e7 0.0013   1e8 0.0070   1e9 0.0376   1e10 0.2075   1e11 1.1773
+./takvim 1e7 0.6557   1e8 7.7075
+./meissel 1e9 0.0086   1e10 0.0395   1e11 0.2061   1e12 2.1604   1e13 17.3
+./yaprak 16  1e12 0.1371   1e13 0.3983   1e14 1.9717   (earlier runs 0.0914 to 0.1173, 0.4985, 2.5200)
+primesieve --time  1e8 0.105 (t16 0.016)   1e9 1.313 (t16 0.233)
+primecount --time -t 1   1e8 0.000   1e9 0.001   1e10 0.004   1e11 0.016   1e12 0.064   1e13 0.266   1e14 1.075
+primecount --time -t 16  1e11 0.006   1e12 0.030   1e13 0.049   1e14 0.156
+process start alone, about 0.0015 s

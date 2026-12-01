@@ -19,17 +19,17 @@ For the n-th prime, first a guess `g`, then `π(g)` with this count, then the sm
 
 ## Measurements
 
-Same machine (Ryzen 7 9700X, 16 threads), same question, whole program time in seconds, measured on 1 December 2026. primesieve 12.12 and primecount 8.1 are the referees. Every answer is the same on all sides.
+Same machine (Ryzen 7 9700X, 16 threads), same question, seconds by each program's own timer, single runs, measured on 1 December 2026. primesieve 12.12 and primecount 8.1 are the referees. Every answer is the same on all sides.
 
 | n | the n-th prime | calendar gear, 1 core | counting of counting, 1 core | primesieve, 1 core | primesieve, 16 | primecount, 1 core |
 |---|---|---|---|---|---|---|
-| 10⁷ | 179 424 673 | 0.657 | 0.002 | | | |
-| 10⁸ | 2 038 074 743 | 7.71 | 0.008 | 0.107 | 0.019 | 0.002 |
-| 10⁹ | 22 801 763 489 | | 0.039 | 1.330 | 0.237 | 0.003 |
-| 10¹⁰ | 252 097 800 623 | | 0.209 | 17.97 | 3.02 | 0.005 |
-| 10¹¹ | 2 760 727 302 517 | | 1.179 | 262.0 | 41.25 | 0.018 |
+| 10⁷ | 179 424 673 | 0.656 | 0.001 |  |  |  |
+| 10⁸ | 2 038 074 743 | 7.71 | 0.007 | 0.105 | 0.016 | < 0.001 |
+| 10⁹ | 22 801 763 489 |  | 0.038 | 1.313 | 0.233 | 0.001 |
+| 10¹⁰ | 252 097 800 623 |  | 0.208 | 17.97 | 3.02 | 0.004 |
+| 10¹¹ | 2 760 727 302 517 |  | 1.177 | 262.0 | 41.25 | 0.016 |
 
-At 10¹¹ the count on one core answers 222 times faster than primesieve on one core, and 35 times faster than primesieve on 16.
+At 10¹¹ the count on one core answers about 220 times faster than primesieve on one core, and 35 times faster than primesieve on 16. primecount on one core answers 74 times faster than the count.
 
 The step that made it fast. The first version spent nearly all its time scanning the last gap. Clearing the gap with the earlier primes took the 10⁹-th prime from 3.39 s to 0.039 s.
 
@@ -37,19 +37,19 @@ Larger n, with the Meissel layer and with my own engine (leaves, wheel pattern 3
 
 | n | the n-th prime | Meissel layer, 1 core | leaf engine, 16 | primecount, 1 core | primecount, 16 |
 |---|---|---|---|---|---|
-| 10¹¹ | 2 760 727 302 517 | 0.222 | | 0.018 | 0.007 |
-| 10¹² | 29 996 224 275 833 | 2.176 | 0.102 | 0.069 | 0.027 |
-| 10¹³ | 323 780 508 946 331 | 17.36 | 0.440 | 0.268 | 0.063 |
-| 10¹⁴ | 3 475 385 758 524 527 | | 2.10 | 1.087 | 0.169 |
-| 10¹⁶ | 394 906 913 903 735 329 | | 77.5 | 18.7 | 2.50 |
+| 10¹¹ | 2 760 727 302 517 | 0.206 |  | 0.016 | 0.006 |
+| 10¹² | 29 996 224 275 833 | 2.160 | 0.137 | 0.064 | 0.030 |
+| 10¹³ | 323 780 508 946 331 | 17.3 | 0.398 | 0.266 | 0.049 |
+| 10¹⁴ | 3 475 385 758 524 527 |  | 1.972 | 1.075 | 0.156 |
+| 10¹⁶ | 394 906 913 903 735 329 |  | 77.5 | 18.7 | 2.50 |
 
-The row for 10¹⁶ was measured on 30 November 2026.
+The row for 10¹⁶ was measured on 30 November 2026, as whole program time. The leaf engine varies by about 20 percent from run to run.
 
 ## What this is and what it is not
 
 1. The race with primesieve is on one question, which number is the n-th prime. primesieve produces every prime on the way, the count does not. For listing primes primesieve remains the tool.
 2. The method is a known line. Legendre 1808, Meissel 1870, and the table form is known as Lucy's (2012). I came to it by asking what happens when the gear count is put inside Pascal's triangle. What is mine is that road, the language of gears and gates, and the programs.
-3. primecount is ahead at every size, about 7 times at 10¹³ and 31 times at 10¹⁶ on 16 threads, and the distance grows with n. It uses the methods of Deléglise and Rivat and of Gourdon.
+3. primecount is far ahead at every size. On one core it answers the 10¹¹-th prime 74 times faster than the count (0.016 s against 1.177 s). My leaf engine on 16 threads does not reach primecount on one thread (0.398 s against 0.266 s at 10¹³), and against primecount on 16 threads it is 8 times behind at 10¹³ and 31 times at 10¹⁶. The distance grows with n. primecount uses the methods of Deléglise and Rivat and of Gourdon.
 4. The leaf engine uses no library. primecount was only the referee.
 
 ## Programs
