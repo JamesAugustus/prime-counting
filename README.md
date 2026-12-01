@@ -10,11 +10,11 @@ Türkçe [`README_TR.md`](README_TR.md)
 
 ## Three things are here
 
-| | what it is | whose it is | how fast |
+| | what it is | the closest known today | how fast |
 |---|---|---|---|
-| [My method](#my-method) | every prime a gear, a counter that only adds and takes back, the counts gathered in a second triangle | mine. The arrangement was not found in the sources I read, it may be known | the 10⁸-th prime in 0.086 s on a graphics card and 0.056 s on 16 threads. primesieve takes 0.105 s on one thread and 0.016 s on 16 |
-| [My fastest engine](#my-fastest-engine-the-leaf-engine) | the leaf engine, it counts the primes instead of visiting them | the program is mine, without a library. The formula is the known one of Meissel, Lehmer, Lagarias, Miller and Odlyzko | the 10⁹-th prime in 0.004 s, and 0.224 s with primesieve on 16 threads. primecount is ahead |
-| [The known shortcut](#the-known-shortcut-for-comparison) | counting of counting, one update line | not mine. It is Lucy_Hedgehog's method, here for comparison | at 10¹¹ about 220 times faster than primesieve on one core |
+| [My method](#my-method) | every prime a gear, a counter that only adds and takes back, the counts gathered in a second triangle | the segmented sieve, as in primesieve, and a tree of sums read from the top. The whole arrangement was not found in the sources I read, it may be known | the 10⁸-th prime in 0.086 s on a graphics card and 0.056 s on 16 threads. primesieve takes 0.105 s on one thread and 0.016 s on 16 |
+| [My fastest engine](#my-fastest-engine-the-leaf-engine) | the leaf engine, it counts the primes instead of visiting them | the method of Meissel, of Lehmer, of Lagarias, Miller and Odlyzko, and of Deléglise and Rivat. Today's program is primecount. The program here is written without a library | the 10⁹-th prime in 0.004 s, and 0.224 s with primesieve on 16 threads. primecount is ahead |
+| [The known shortcut](#the-known-shortcut-for-comparison) | counting of counting, one update line | Lucy_Hedgehog's method on the Project Euler forum, the same update line. Behind it stands Legendre's recurrence | at 10¹¹ about 220 times faster than primesieve on one core |
 
 ## How I got here
 

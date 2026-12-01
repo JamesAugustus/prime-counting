@@ -10,11 +10,11 @@ English [`README.md`](README.md)
 
 ## Burada üç şey var
 
-| | nedir | kimin | hızı |
+| | nedir | bugünkü benzerleri | hızı |
 |---|---|---|---|
-| [Benim yöntemim](#benim-yöntemim) | her asal bir dişli, yalnız toplayan ve geri alan bir sayaç, sayımlar ikinci bir üçgende toplanır | benim. Düzeni okuduğum kaynaklarda bulunmadı, bilinen olabilir | 10⁸. asal ekran kartında 0,086 sn, 16 iş parçacığında 0,056 sn. Primesieve tek iş parçacığında 0,105 sn, 16'da 0,016 sn |
-| [En hızlı motorum](#en-hızlı-motorum-yaprak-motoru) | yaprak motoru, asalları gezmek yerine sayar | program benim, kütüphanesiz. Formül Meissel, Lehmer, Lagarias, Miller ve Odlyzko'nun bilinen formülü | 10⁹. asal 0,004 sn, 16 iş parçacıklı primesieve'de 0,224 sn. Primecount önde |
-| [Bilinen kestirme](#bilinen-kestirme-kıyas-için) | sayımın sayımı, tek güncelleme satırı | benim değil. Lucy_Hedgehog'un yöntemi, burada kıyas için | 10¹¹'de tek çekirdekli primesieve'den yaklaşık 220 kat hızlı |
+| [Benim yöntemim](#benim-yöntemim) | her asal bir dişli, yalnız toplayan ve geri alan bir sayaç, sayımlar ikinci bir üçgende toplanır | parçalı elek, primesieve'deki gibi, ve tepeden okunan toplam ağacı. Düzenin bütünü okuduğum kaynaklarda bulunmadı, bilinen olabilir | 10⁸. asal ekran kartında 0,086 sn, 16 iş parçacığında 0,056 sn. Primesieve tek iş parçacığında 0,105 sn, 16'da 0,016 sn |
+| [En hızlı motorum](#en-hızlı-motorum-yaprak-motoru) | yaprak motoru, asalları gezmek yerine sayar | Meissel'in, Lehmer'in, Lagarias, Miller ile Odlyzko'nun ve Deléglise ile Rivat'ın yöntemi. Bugünkü program primecount. Buradaki program kütüphanesiz yazıldı | 10⁹. asal 0,004 sn, 16 iş parçacıklı primesieve'de 0,224 sn. Primecount önde |
+| [Bilinen kestirme](#bilinen-kestirme-kıyas-için) | sayımın sayımı, tek güncelleme satırı | Lucy_Hedgehog'un Project Euler forumundaki yöntemi, aynı güncelleme satırı. Arkasında Legendre'ın özyinelemesi durur | 10¹¹'de tek çekirdekli primesieve'den yaklaşık 220 kat hızlı |
 
 ## Buraya nasıl geldim
 
