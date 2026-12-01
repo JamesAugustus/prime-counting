@@ -8,7 +8,7 @@ Türkçe [`README_TR.md`](README_TR.md)
 
 ## My method
 
-Every prime is a gear, and every gear is a counter that only adds and takes back. The counting runs on a graphics card, and the counts meet in a second triangle.
+Every prime is a gear, and every gear is a counter that only adds and takes back. The processor and the graphics card work together. The processor hands out the starting places once and reads the last window, the cores of the graphics card do the counting, and the counts meet in a second triangle.
 
 ```
 1. coordinate   the CPU tells each core, once, where every gear first lands in its first window
@@ -23,7 +23,7 @@ There is no division and no multiplication on the graphics card. The n-th prime 
 
 Measured on 1 December 2026 (Ryzen 7 9700X, Radeon RX 9060 XT), seconds, each program's own timer. primesieve 12.12 is the referee.
 
-| n | the n-th prime | my method, on the graphics card | my method, whole program | calendar gear, 1 core | primesieve, 1 core | primesieve, 16 |
+| n | the n-th prime | my method, counting on the graphics card | my method, whole program (processor and card) | calendar gear, 1 core | primesieve, 1 core | primesieve, 16 |
 |---|---|---|---|---|---|---|
 | 10⁷ | 179 424 673 | 0.0076 | 0.115 | 0.656 | 0.006 | 0.002 |
 | 10⁸ | 2 038 074 743 | 0.086 | 0.424 | 7.71 | 0.105 | 0.016 |

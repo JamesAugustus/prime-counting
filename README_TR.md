@@ -8,7 +8,7 @@ English [`README.md`](README.md)
 
 ## Benim yöntemim
 
-Her asal bir dişlidir, her dişli de yalnız toplayan ve geri alan bir sayaçtır. Sayma ekran kartında yapılır, sayımlar ikinci bir üçgende buluşur.
+Her asal bir dişlidir, her dişli de yalnız toplayan ve geri alan bir sayaçtır. İşlemci ile ekran kartı birlikte çalışır. İşlemci başlangıç yerlerini bir kez dağıtır ve son pencereyi okur, saymayı ekran kartının çekirdekleri yapar, sayımlar ikinci bir üçgende buluşur.
 
 ```
 1. koordinat    CPU her çekirdeğe, bir kez, her dişlinin ilk penceresinde ilk nereye düştüğünü söyler
@@ -23,7 +23,7 @@ Ekran kartında bölme de çarpma da yoktur. n'inci asal üçgenden aşağı ini
 
 1 Aralık 2026'da ölçüldü (Ryzen 7 9700X, Radeon RX 9060 XT), saniye, her programın kendi saatiyle. Hakem primesieve 12.12.
 
-| n | n'inci asal | yöntemim, ekran kartında | yöntemim, programın tamamı | takvimli dişli, 1 çekirdek | primesieve, 1 çekirdek | primesieve, 16 |
+| n | n'inci asal | yöntemim, ekran kartındaki sayım | yöntemim, programın tamamı (işlemci ve kart) | takvimli dişli, 1 çekirdek | primesieve, 1 çekirdek | primesieve, 16 |
 |---|---|---|---|---|---|---|
 | 10⁷ | 179 424 673 | 0,0076 | 0,115 | 0,656 | 0,006 | 0,002 |
 | 10⁸ | 2 038 074 743 | 0,086 | 0,424 | 7,71 | 0,105 | 0,016 |
